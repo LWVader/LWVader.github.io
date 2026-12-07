@@ -18,19 +18,10 @@ body {
 /* ==========================================
    Main Container Layout
    ========================================== */
-.main {
-  display: flex;
-  flex-direction: column;    
-  justify-content: center;  
-  align-items: center;
-  width: 95%;
-  max-width: 1200px;
-  margin: 30px auto;
-  padding: 30px 20px;
-  background: rgba(18, 26, 22, 0.95);
-  border: 1px solid #733c20;
-  border-radius: 12px;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.7), 0 0 15px rgba(232, 184, 95, 0.15);
+.container {
+  width: min(100%, 1200px);
+  margin-inline: auto;
+  padding: clamp(12px, 3vw, 24px);
 }
 
 /* ==========================================
@@ -75,12 +66,6 @@ body {
   padding: 20px;
 }
 
-.header3 .nav-links {
-  display: flex;
-  gap: 10px;
-  align-items: center;
-}
-
 .title-badge {
   background: rgba(4, 9, 7, 0.75);
   backdrop-filter: blur(6px);
@@ -111,6 +96,11 @@ body {
   text-shadow: 0 0 10px rgba(255, 233, 158, 0.8), 0 2px 4px rgba(0, 0, 0, 0.9);
 }
 
+main a {
+  color: #ffe5ab;
+  text-underline-offset: 0.18em;
+}
+
 /* ==========================================
    Contact Links
    ========================================== */
@@ -119,13 +109,19 @@ body {
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
-  margin: 20px 0;
+  margin: 0;
   padding: 0;
 }
 
 .contact-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-  font-size: 13px;
+  font-size: 0.875rem;
   color: #ffe5ab;             
   background: #19241d;        
   border: 1px solid #f4c07b;  
@@ -135,6 +131,7 @@ body {
   transition: all 0.25s ease-in-out;
 }
 
+a.contact-item:focus-visible,
 a.contact-item:hover {
   color: #040907;             
   background: #ffe28a;
@@ -147,17 +144,21 @@ a.contact-item:hover {
    ========================================== */
 .bio-layout {
   display: grid;
-  grid-template-columns: minmax(240px, 320px) 1fr minmax(240px, 320px);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas: "manufacturing bio coding";
   gap: 1.5rem;
   align-items: stretch;
   width: 100%;
   margin: 0 auto;
 }
 
+.img1 { grid-area: manufacturing; }
+.img2 { grid-area: coding; }
+
 .img1, .img2 {
   width: 100%;
   height: 100%;
-  min-height: 350px;
+  min-height: 0;
   border-radius: 8px;
   border: 1px solid #733c20;
   object-fit: cover;
@@ -165,6 +166,8 @@ a.contact-item:hover {
 }
 
 .portfolio-bio {
+  grid-area: bio;
+  min-width: 0;
   width: 100%;
   max-width: 100%;
   padding: 0 10px;
@@ -173,21 +176,14 @@ a.contact-item:hover {
   text-align: left;
 }
 
+.portfolio-bio h2 {
+  line-height: 1.25;
+  margin-bottom: 1rem;
+}
+
 .portfolio-bio p {
   margin-bottom: 1.5rem;
   line-height: 1.7;
-}
-
-blockquote {
-  border-left: 4px solid #f4c07b; 
-  padding-left: 20px;
-  margin: 2rem 0;
-  font-style: italic;
-  font-size: 1.1rem;
-  color: #ffe5ab;
-  background: rgba(255, 255, 255, 0.03);
-  padding-top: 10px;
-  padding-bottom: 10px;
 }
 
 /* ==========================================
@@ -210,14 +206,6 @@ blockquote {
   padding-bottom: 8px;
 }
 
-.item1, .item2, .proj1, .proj2, .proj3 {
-  margin: 0 0 15px 0;
-  font-size: 16px;
-  color: #d1dcd4;
-  padding-bottom: 10px;
-  border-bottom: 1px solid rgba(115, 60, 32, 0.4);
-}
-
 .skills ul {
   list-style: none;
   padding: 0;
@@ -231,7 +219,7 @@ blockquote {
   padding: 6px 12px;
   margin: 4px;
   border-radius: 6px;
-  font-size: 14px;
+  font-size: 1rem;
 }
 
 .closing {
@@ -242,32 +230,53 @@ blockquote {
   color: #ffe99e;
 }
 
-/* Dynamic GitHub Projects */
-#projects-container {
+/* Résumé text stays grouped and readable on wide screens. */
+.resume-content {
+  max-width: 76ch;
+  margin-inline: auto;
+  text-align: left;
+}
+
+.resume-list {
+  padding-inline-start: 1.4rem;
+  margin-block: 0.75rem;
+}
+
+.resume-list li + li {
+  margin-block-start: 0.5rem;
+}
+
+.resume-content .skills li {
+  display: block;
+  margin: 8px 0;
+}
+
+/* Project cards */
+.projects-container {
   display: flex;
   flex-direction: column;
   gap: 20px;
   width: 100%;
   max-width: 800px;
   margin: 30px auto;
-  padding: 0 15px;
 }
 
 .project-card {
   background: rgba(18, 26, 22, 0.85);
   border: 1px solid #733c20;
   border-radius: 8px;
-  padding: 24px;
+  padding: clamp(16px, 3vw, 24px);
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
   transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
+.project-card:focus-within,
 .project-card:hover {
   border-color: #f4c07b;
   transform: translateY(-2px);
 }
 
-.project-card h3 {
+.project-card h2 {
   font-family: 'Comic Sans MS', 'Comic Sans', 'Georgia', serif;
   font-size: 1.6rem;
   color: #ffe5ab;
@@ -275,13 +284,23 @@ blockquote {
   text-shadow: 0 0 8px rgba(255, 229, 117, 0.3);
 }
 
+.project-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-block-start: 8px;
+}
+
 .project-card .repo-link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
   font-size: 0.85rem;
   color: #f4c07b;
   text-decoration: none;
-  margin-bottom: 12px;
   border-bottom: 1px dashed #f4c07b;
   transition: color 0.2s ease;
 }
@@ -299,14 +318,20 @@ blockquote {
   margin: 0;
 }
 
-/* Responsive Breakpoints */
+/* Responsive breakpoints retain the artwork and move it below the bio on compact screens. */
 @media (max-width: 900px) {
   .bio-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "bio bio"
+      "manufacturing coding";
   }
-  .img1 { order: 1; min-height: 280px; }
-  .portfolio-bio { order: 2; }
-  .img2 { order: 3; min-height: 280px; }
+
+  .img1, .img2 {
+    height: auto;
+    aspect-ratio: 4 / 5;
+  }
+
   .header, .header2 {
     flex-direction: column;
     padding: 20px;
@@ -314,29 +339,24 @@ blockquote {
   }
 }
 
-@media (max-width: 480px) {
-  .main { padding: 15px 10px; }
-  .header h1 { font-size: 1.6rem; text-align: center; }
-  .section h2 { font-size: 1.5rem; }
-  .contact-item { font-size: 11px; padding: 6px 10px; }
-}
 @media (max-width: 768px) {
   .header3 {
     flex-direction: column;
     justify-content: center;
-    text-align: center;
-  }
-
-  .header3 h1 {
-    text-align: center;
-  }
-
-  .header3 .nav-links {
-    width: 100%;
-    justify-content: center;
   }
 
   .header3 .contact {
-    justify-content: center;
+    margin: 0;
   }
+}
+
+@media (max-width: 480px) {
+  .header h1 {
+    font-size: 1.6rem;
+    text-align: center;
+  }
+
+  .title-badge { padding-inline: 16px; }
+  .section h2 { font-size: 1.5rem; }
+  .contact-item { padding-inline: 12px; }
 }

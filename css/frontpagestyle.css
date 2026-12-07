@@ -7,7 +7,7 @@
 body {
   width: 100%;
   min-height: 100vh;
-  overflow-x: hidden;
+  min-height: 100svh;
   background: #040907;
   font-family: 'Georgia', serif;
   display: flex;
@@ -19,8 +19,14 @@ body {
 .scene {
   position: relative;
   width: 100%;
-  height: 100vh;
-  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto auto;
+  justify-items: center;
+  gap: 8px;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(16px, 4vh, 52px) 0 max(10px, env(safe-area-inset-bottom));
+  overflow: clip;
 }
 
 /* Background Image Layer */
@@ -67,35 +73,39 @@ body {
 
 /* Navigation Overlay Container */
 .nav-container {
-  position: absolute;
-  inset: 0;
+  grid-row: 3;
   z-index: 5;
-  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 80%;
+  margin-block-start: clamp(50px, 12vh, 120px);
+  padding-bottom: 26px;
 }
 
 /* Scaled Mushroom Buttons */
 .nav-button {
-  pointer-events: auto;
-  position: absolute;
-  bottom: 8%;
+  position: relative;
+  min-width: 44px;
+  flex: 0 1 auto;
   width: clamp(95px, 8vw, 120px);
   height: clamp(80px, 6.8vw, 100px);
-  padding-top: 14px;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding-bottom: 22px;
+  padding: 14px 4px 22px;
   text-decoration: none;
   border: 2px solid #f4c07b;
   border-radius: 75% 75% 45% 45% / 65% 65% 35% 35%;
   box-shadow: 0 6px 0 #3d1b15, 0 0 18px rgba(232, 184, 95, 0.4);
-  animation: dropMushroom 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+  animation: dropMushroom 0.85s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s ease;
 }
 
 .button-text {
   color: #ffffff;
-  font: bold clamp(11px, 0.9vw, 14px) 'Georgia', serif;
+  font: bold clamp(13px, 0.9vw, 14px) 'Georgia', serif;
   letter-spacing: 0.5px;
   text-align: center;
   text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9), 0 0 6px rgba(0, 0, 0, 0.9);
@@ -132,18 +142,34 @@ body {
   box-shadow: 0 3px 0 #2b120d;
 }
 
-/* Hover Lift & Glow */
-.nav-button:hover {
-  transform: scale(1.12) translateY(-6px) !important;
+/* Hover, keyboard focus, and touch keep the original cap and glow. */
+.nav-button:focus-visible {
+  animation: none;
   box-shadow: 0 10px 0 #3d1b15, 0 0 28px #ffe28a;
 }
-.nav-button:hover .button-text {
-  color: #fff9d4;
+
+.nav-button:active {
+  box-shadow: 0 3px 0 #3d1b15, 0 0 20px #ffe28a;
 }
 
-/* Mushroom Cap Color Variants & Bottom Screen Placements */
+@media (hover: hover) {
+  .nav-button:hover {
+    box-shadow: 0 10px 0 #3d1b15, 0 0 28px #ffe28a;
+  }
+
+  .nav-button:hover .button-text {
+    color: #fff9d4;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .nav-button:hover {
+    transform: scale(1.08) translateY(-4px);
+  }
+}
+
+/* Mushroom Cap Color Variants */
 .Ibutton {
-  left: 10%;
   animation-delay: 0.1s;
   background:
     radial-gradient(circle at 25% 25%, #ffcf91 0 5px, transparent 6px),
@@ -154,8 +180,6 @@ body {
 }
 
 .Pbutton {
-  left: 50%;
-  transform: translateX(-50%);
   animation-delay: 0.3s;
   background:
     radial-gradient(circle at 25% 25%, #fff3a4 0 5px, transparent 6px),
@@ -166,8 +190,6 @@ body {
 }
 
 .Rbutton {
-  right: 10%;
-  left: auto;
   animation-delay: 0.5s;
   background:
     radial-gradient(circle at 25% 25%, #bde6ff 0 5px, transparent 6px),
@@ -239,31 +261,30 @@ body {
 
 /* Header & Letter-Drop Animation */
 .site-header {
-  position: absolute;
-  top: 4vh;
-  left: 50%;
-  transform: translateX(-50%);
+  grid-row: 1;
   z-index: 6;
   text-align: center;
-  pointer-events: none;
-  width: 100%;
+  padding-inline: 12px;
+  max-width: 100%;
 }
 
 .header-title {
-  font-size: clamp(2rem, 4.5vw, 4rem);
+  font-size: clamp(1.6rem, 7vw, 2rem);
   font-weight: bold;
   letter-spacing: 2px;
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 .header-subtitle {
-  font-size: clamp(1rem, 2vw, 1.8rem);
+  font-size: clamp(0.9rem, 4vw, 1rem);
   font-style: italic;
   margin-top: 4px;
   letter-spacing: 3px;
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
 }
 
 .site-header .letter {
@@ -280,7 +301,7 @@ body {
 
 .header-subtitle .letter {
   color: #ffffff;
-  -webkit-text-stroke: 1.5px rgb(7, 84, 126);
+  -webkit-text-stroke: 0.5px rgb(7, 84, 126);
   text-shadow:
     0 0 5px #ffffff,
     0 0 10px #70d6ff,
@@ -343,14 +364,67 @@ body {
 .header-subtitle .letter:nth-child(17) { animation-delay: 1.14s; }
 .header-subtitle .letter:nth-child(18) { animation-delay: 1.18s; }
 
-/* Mobile Adjustments */
+/* Keep the same cap artwork with room for touch and keyboard focus. */
+@media (min-width: 769px) {
+  .header-title { font-size: clamp(2rem, 4.5vw, 4rem); }
+  .header-subtitle { font-size: clamp(1rem, 2vw, 1.8rem); }
+  .header-subtitle .letter { -webkit-text-stroke-width: 1px; }
+}
+
 @media (max-width: 768px) {
+  .nav-container {
+    width: 92%;
+    justify-content: space-evenly;
+    flex-wrap: wrap;
+  }
+
   .nav-button {
-    bottom: 5%;
     width: 85px;
     height: 70px;
+    padding-bottom: 17px;
   }
-  .Ibutton { left: 4%; }
-  .Pbutton { left: 50%; }
-  .Rbutton { right: 4%; }
+}
+
+.motion-toggle {
+  grid-row: 4;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding-inline: 12px;
+  border-radius: 20px;
+  background: #19241d;
+  color: #ffe5ab;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.motion-toggle input {
+  accent-color: #ffe5ab;
+}
+
+.motion-toggle:has(input:focus-visible) {
+  outline: 2px solid #ffe99e;
+  outline-offset: 3px;
+}
+
+.scene:has(.motion-toggle input:checked) :is(.sparkle, .pollen) {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene :is(.letter, .nav-button, .sparkle, .pollen) {
+    animation: none;
+    transition: none;
+  }
+
+  .site-header .letter {
+    opacity: 1;
+    transform: none;
+  }
+
+  .motion-toggle {
+    display: none;
+  }
 }

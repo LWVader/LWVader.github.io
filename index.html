@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>lwvader.github.io/</title>
-  <link rel="icon" href="data:;base64,iVBORw0KGgo=" />
+  <title>Loren Weirich | Web Developer</title>
+  <meta name="description" content="Portfolio of Loren Weirich, a Louisville-based full-stack web developer and owner of Pixel Shroom Studio." />
   <link rel="stylesheet" href="css/frontpagestyle.css" />
+  <link rel="stylesheet" href="css/index.css" />
 </head>
 
 <body>
@@ -19,53 +20,53 @@
       src="images/magical-tree.png"
       alt=""
       aria-hidden="true"
-      onerror="this.style.display='none'"
     />
 
-   <header class="site-header">
-  <h1 class="header-title" aria-label="Loren Weirich">
-    <span class="letter">L</span>
-    <span class="letter">o</span>
-    <span class="letter">r</span>
-    <span class="letter">e</span>
-    <span class="letter">n</span>
-    <span class="letter space">&nbsp;</span>
-    <span class="letter">W</span>
-    <span class="letter">e</span>
-    <span class="letter">i</span>
-    <span class="letter">r</span>
-    <span class="letter">i</span>
-    <span class="letter">c</span>
-    <span class="letter">h</span>
-  </h1>
-  <h2 class="header-subtitle" aria-label="Pixel Shroom Studio">
-    <span class="letter">P</span>
-    <span class="letter">i</span>
-    <span class="letter">x</span>
-    <span class="letter">e</span>
-    <span class="letter">l</span>
-    <span class="letter space">&nbsp;</span>
-    <span class="letter">S</span>
-    <span class="letter">h</span>
-    <span class="letter">r</span>
-    <span class="letter">o</span>
-    <span class="letter">o</span>
-    <span class="letter">m</span>
-    <span class="letter space">&nbsp;</span>
-    <span class="letter">S</span>
-    <span class="letter">t</span>
-    <span class="letter">u</span>
-    <span class="letter">d</span>
-    <span class="letter">i</span>
-    <span class="letter">o</span>
-  </h2>
-</header>
+    <header class="site-header">
+      <h1 class="header-title" aria-label="Loren Weirich">
+        <span class="letter" aria-hidden="true">L</span>
+        <span class="letter" aria-hidden="true">o</span>
+        <span class="letter" aria-hidden="true">r</span>
+        <span class="letter" aria-hidden="true">e</span>
+        <span class="letter" aria-hidden="true">n</span>
+        <span class="letter space" aria-hidden="true">&nbsp;</span>
+        <span class="letter" aria-hidden="true">W</span>
+        <span class="letter" aria-hidden="true">e</span>
+        <span class="letter" aria-hidden="true">i</span>
+        <span class="letter" aria-hidden="true">r</span>
+        <span class="letter" aria-hidden="true">i</span>
+        <span class="letter" aria-hidden="true">c</span>
+        <span class="letter" aria-hidden="true">h</span>
+      </h1>
+      <p class="header-subtitle">
+        <span class="letter" aria-hidden="true">P</span>
+        <span class="letter" aria-hidden="true">i</span>
+        <span class="letter" aria-hidden="true">x</span>
+        <span class="letter" aria-hidden="true">e</span>
+        <span class="letter" aria-hidden="true">l</span>
+        <span class="letter space" aria-hidden="true">&nbsp;</span>
+        <span class="letter" aria-hidden="true">S</span>
+        <span class="letter" aria-hidden="true">h</span>
+        <span class="letter" aria-hidden="true">r</span>
+        <span class="letter" aria-hidden="true">o</span>
+        <span class="letter" aria-hidden="true">o</span>
+        <span class="letter" aria-hidden="true">m</span>
+        <span class="letter space" aria-hidden="true">&nbsp;</span>
+        <span class="letter" aria-hidden="true">S</span>
+        <span class="letter" aria-hidden="true">t</span>
+        <span class="letter" aria-hidden="true">u</span>
+        <span class="letter" aria-hidden="true">d</span>
+        <span class="letter" aria-hidden="true">i</span>
+        <span class="letter" aria-hidden="true">o</span>
+        <span class="visually-hidden">Pixel Shroom Studio</span>
+      </p>
+    </header>
 
     <!-- Ambient Sparkles -->
-    <div class="sparkle one">✦</div>
-    <div class="sparkle two">✧</div>
-    <div class="sparkle three">✦</div>
-    <div class="sparkle four">✧</div>
+    <div aria-hidden="true" class="sparkle one">✦</div>
+    <div aria-hidden="true" class="sparkle two">✧</div>
+    <div aria-hidden="true" class="sparkle three">✦</div>
+    <div aria-hidden="true" class="sparkle four">✧</div>
 
     <!-- Full-Screen Floating Glowing Pollen -->
     <div class="pollen-container" aria-hidden="true">
@@ -83,18 +84,21 @@
       <div class="pollen p12"></div>
     </div>
 
-    <!-- Mushroom Navigation Anchored to Bottom -->
-    <nav class="nav-container">
+    <nav class="nav-container" aria-label="Main navigation">
       <a class="nav-button Ibutton" href="aboutme.html">
         <span class="button-text">About Me</span>
-      </a>
-      <a class="nav-button Rbutton" href="resume.html">
-        <span class="button-text">Resume</span>
       </a>
       <a class="nav-button Pbutton" href="projects.html">
         <span class="button-text">Projects</span>
       </a>
+      <a class="nav-button Rbutton" href="resume.html">
+        <span class="button-text">Résumé</span>
+      </a>
     </nav>
+    <label class="motion-toggle">
+      <input type="checkbox" />
+      Pause scene motion
+    </label>
   </main>
 </body>
 </html>

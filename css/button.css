@@ -1,71 +1,38 @@
-/* Base Button Styling */
-.button, 
-.Pbutton, 
-.Ibutton, 
-.Rbutton, 
-.Fbutton {
-  display: inline-block;
-  text-decoration: none;
-  color: #ffffff;
-  font-family: 'Georgia', serif;
-  font-weight: bold;
+/* The interior navigation uses the original warm gradient and gold border. */
+.header-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.header-buttons a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 6px 16px;
   border: 1px solid #f4c07b;
-  padding: 8px 16px;
   border-radius: 6px;
   background: linear-gradient(180deg, #d8a468 0%, #733c20 100%);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
-  cursor: pointer;
-  transition: all 0.2s ease-in-out;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  text-shadow: 0 1px 3px #30180e, 0 0 5px #30180e;
+  transition: box-shadow 0.2s ease-in-out;
 }
 
-.button:hover, 
-.Pbutton:hover, 
-.Ibutton:hover, 
-.Rbutton:hover, 
-.Fbutton:hover {
+.header-buttons a:hover,
+.header-buttons a:focus-visible {
   background: linear-gradient(180deg, #ffe28a 0%, #b87543 100%);
   box-shadow: 0 0 12px rgba(255, 226, 138, 0.5);
-  transform: translateY(-2px);
-}
-
-/* Big Action Button */
-#load-projects-btn {
-  display: inline-block;              
-  text-decoration: none;
   color: #040907;
-  font-family: 'Georgia', serif;
-  border: 1px solid #ffe28a;        
-  padding: 14px 28px;           
-  font-size: 1.2rem;           
-  font-weight: bold;            
-  margin: 25px auto;              
-  border-radius: 8px;          
-  cursor: pointer;             
-  background: linear-gradient(180deg, #ffe99e 0%, #d8a468 100%);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5), 0 0 10px rgba(255, 233, 158, 0.3);
-  transition: all 0.25s ease;
+  text-shadow: none;
 }
 
-#load-projects-btn:hover {
-  background: linear-gradient(180deg, #ffffff 0%, #ffe28a 100%);
-  box-shadow: 0 6px 20px rgba(255, 226, 138, 0.6);
-  transform: scale(1.03);
-}
-
-/* Header Buttons Stack Layout */
-.header-buttons {
-  font-size: 1.2rem;
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: center; 
-  align-items: center;    
-  gap: 12px;               
-}
-
-.header-buttons .button,
-.header-buttons .Fbutton,
-.header-buttons .Pbutton,
-.header-buttons .Rbutton,
-.header-buttons .Ibutton {
-  margin: 0;
+.header-buttons [aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
