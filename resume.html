@@ -1,85 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="stylesheet" href="./css/style.css" />
-        <link rel="stylesheet" href="./css/button.css" />
-        <link rel="stylesheet" href="./css/index.css" />
-        <title>Loren Weirich</title>
-    </head>
-     
-    <body>
-        <main class="container">
-            <section class="header3">
-    <h1>Loren Weirich</h1>
-    
-    <div class="nav-links">
-        <a href="projects.html" class="Pbutton">Projects</a>
-        <a href="aboutme.html" class="Ibutton">About Me</a>
-    </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Résumé | Loren Weirich</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/button.css" />
+  <link rel="stylesheet" href="css/index.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="container">
+    <header class="header3">
+      <div>
+        <h1>Loren Weirich</h1>
+        <p>Full-Stack Web Developer</p>
+      </div>
+      <nav class="header-buttons" aria-label="Main navigation">
+        <a class="Fbutton" href="index.html">Home</a>
+        <a class="Ibutton" href="aboutme.html">About Me</a>
+        <a class="Pbutton" href="projects.html">Projects</a>
+        <a class="Rbutton" href="resume.html" aria-current="page">Résumé</a>
+      </nav>
+      <div class="contact">
+        <span class="contact-item">Louisville, KY</span>
+        <a class="contact-item" href="mailto:weirichloren@gmail.com">weirichloren@gmail.com</a>
+        <a class="contact-item" href="https://www.linkedin.com/in/loren-weirich/">LinkedIn</a>
+        <a class="contact-item" href="https://github.com/LWVader">GitHub</a>
+      </div>
+    </header>
 
-    <div class="contact">
-        <span class="contact-item">Louisville, KY 40242</span>
-        <a href="mailto:llweirich@yahoo.com" class="contact-item">Email: llweirich@yahoo.com</a>
-        <a href="https://www.linkedin.com/in/loren-weirich-857038265/" target="_blank" class="contact-item">LinkedIn</a>
-        <a href="https://github.com/LWVader" target="_blank" class="contact-item">GitHub</a>
-    </div>
-</section>
-            <section class="section">
-                <h2>Summary</h2>
-                <p>
-                    Detail-oriented and self-motivated career-changer with a strong technical foundation in web development technologies acquired through dedicated study and hands-on project execution.
-                     Successfully leverages a 7+ year background in manufacturing leadership and process optimization to bring systematic problem-solving, exceptional precision under pressure, and clear, structured communication.
-                     Actively building high-impact web applications to demonstrate technical proficiency, while seeking a Web Developer role to deliver immediate value and grow within a collaborative team.
-                </p>
-            </section>
-            <section class="section">
-                <h2>Work Experience</h2>
-                <div class="item 1">
-                    <h3>Team Leader - Dana Incorporated</h3>
-                    <p>September 2017 to Present</p>
-                    <p>
-                        Collaborate with supervisors to expedite and finalize orders, ensuring 100% on-time delivery and customer satisfaction.,
-                         Spearhead the onboarding and technical training of new hires to ensure rapid integration and adherence to safety and quality standards.,
-                         Serve as the primary point of contact for production lines to resolve complex quality issues and minimize downtime.
-                         Leverage SAP and Windows-based platforms to track inventory, manage production data, and streamline administrative workflows.
-                    </p>
-                </div>
-            </section>
-            <div class="section">
-                <h2>Education</h2>
-                <div class="edu1">
-                    <h3>GED -Linn Benton Community College - Albany, OR</h3>
-                </div>
-                <div class="edu2">
-                    <h3>Code:you / Web Development</h3>
-                    <p>Certificate of completion awarded August 2026</p>
-                </div>
-            </section>
-            <section class="section">
-                <h2>Skills</h2>
-                <div class="skills">
-                    <ul>
-                        <li><strong>Full-Stack Web Development:</strong> Proficient in modern web technologies including HTML5, CSS3, JavaScript (ES6+), Node.js, and Express.js to construct dynamic applications using REST APIs, WebSockets (Socket.io), and responsive design principles (Flexbox, Grid).</li>
+    <main id="main" class="resume-content" tabindex="-1" aria-label="Résumé">
+      <section class="section">
+        <h2>Professional Summary</h2>
+        <p>
+          Full-stack web developer with hands-on experience building, deploying, securing, and
+          optimizing live websites and e-commerce platforms. I have integrated Stripe Checkout and
+          automated fulfillment webhooks, configured DNS and Cloudflare infrastructure, and built
+          applications using JavaScript, Node.js, and relational databases. I bring more than eight
+          years of manufacturing operations and leadership experience to technical troubleshooting,
+          quality assurance, and team communication.
+        </p>
+      </section>
 
-                        <li><strong>Frontend Architecture & UX Design:</strong> Focuses on building intuitive, accessible digital interfaces by integrating UI/UX best practices, WCAG accessibility standards, dynamic DOM manipulation, and third-party APIs (DiceBear API).</li>
+      <section class="section">
+        <h2>Technical Skills</h2>
+        <div class="skills">
+          <ul>
+            <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript, responsive design, accessibility, SEO, Flexbox, and CSS Grid</li>
+            <li><strong>Backend and data:</strong> Node.js, Express, REST APIs, Socket.io, PostgreSQL, and SQLite</li>
+            <li><strong>Deployment and payments:</strong> Git, GitHub, Cloudflare Pages and D1, Supabase, Edge Functions, and Stripe Checkout and Webhooks</li>
+            <li><strong>Tools and operations:</strong> Chrome DevTools, VS Code, TCP/IP, DNS, root-cause analysis, QA, and team training</li>
+          </ul>
+        </div>
+      </section>
 
-                        <li><strong>Database Management & Developer Tools:</strong> Utilizes essential development tools including Git, GitHub, VS Code, and Chrome DevTools alongside lightweight embedded databases like SQLite (better-sqlite3) for efficient data storage and version control.</li>
+      <section class="section">
+        <h2>Selected Projects</h2>
+        <ul class="resume-list">
+          <li><strong>Pixel Shroom Studio:</strong> Live e-commerce platform with verified Stripe payments, Cloudflare D1 order storage, and private digital delivery.</li>
+          <li><strong>Bottt-Party:</strong> Multiplayer word game built with Node.js, Express, Socket.io, and SQLite.</li>
+          <li><strong>Tide &amp; Haven:</strong> Responsive vacation-rental booking interface with accessible navigation.</li>
+        </ul>
+        <p><a href="projects.html">View projects and source code</a></p>
+      </section>
 
-                        <li><strong>Technical Troubleshooting & Systems Optimization:</strong> Applies structured debugging, root-cause analysis, and systems thinking to identify code bottlenecks, diagnose runtime errors, and streamline overall software workflows.</li>
+      <section class="section">
+        <h2>Professional Experience</h2>
+        <h3>Dana Incorporated | Production Worker / Team Leader</h3>
+        <p>Louisville, KY · <time datetime="2017-09">September 2017</time>–<time datetime="2026-09">September 2026</time></p>
+        <ul class="resume-list">
+          <li>Led onboarding, equipment instruction, and daily operational support for teams of 5–10.</li>
+          <li>Diagnosed production and quality issues through root-cause analysis and QA procedures to support uptime and reliability.</li>
+        </ul>
+      </section>
 
-                        <li><strong>Production Coordination & Team Leadership:</strong> Serves in Team Leader capacities to support supervisors with shift scheduling, workflow tracking, and rigorous execution protocols to ensure project milestones and deadlines are consistently met.</li>
-
-                        <li><strong>Employee Training & Technical Onboarding:</strong> Simplifies complex technical and operational processes into structured, step-by-step documentation to successfully onboard new team members and maximize overall team capability.</li>
-
-                        <li><strong>Enterprise Systems & Digital Proficiency:</strong> Navigates high-output operational environments using enterprise software platforms such as SAP Enterprise Software, MS Excel, and Windows environments for tracking, auditing, and reporting.</li>
-                    </ul>
-                </div>
-            </section>
-        </main>
-        <footer>
-            <p>&copy; 2026 Loren Weirich. All rights reserved.</p>
-        </footer>
-    </body>
+      <section class="section">
+        <h2>Education and Certificates</h2>
+        <ul class="resume-list">
+          <li><strong>Code: You:</strong> Web Development Program, completed <time datetime="2026-08">August 2026</time></li>
+          <li><strong>Linn Benton Community College:</strong> GED, Albany, OR</li>
+          <li><strong>Google via Coursera:</strong> The Bits and Bytes of Computer Networking, <time datetime="2026-11-24">November 24, 2026</time></li>
+          <li><strong>Google via Coursera:</strong> Technical Support Fundamentals, <time datetime="2026-11-10">November 10, 2026</time></li>
+          <li><strong>IBM via Coursera:</strong> Introduction to Relational Databases (RDBMS), <time datetime="2026-10-05">October 5, 2026</time></li>
+          <li><strong>AWS Training &amp; Certification:</strong> Prompt Engineering with Amazon Q Developer, <time datetime="2026-09-28">September 28, 2026</time></li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <footer>
+    <p>&copy; 2026 Loren Weirich. All rights reserved.</p>
+  </footer>
+</body>
 </html>

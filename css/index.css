@@ -1,48 +1,47 @@
-/* Responsive Overrides & Media Queries */
-
-@media (max-width: 1200px) {     
-  .main, .container {
-    padding: 20px 15px;
-  }
-  
-  .header h1 {
-    font-size: 2.2rem;
-  }
-  
-  .contact-item {
-    font-size: 12px;
-    padding: 6px 12px;
-  }
-  
-  .section h2 {
-    font-size: 1.8rem;
-  }
-  
-  .item1, .item2 {
-    font-size: 15px;
-  }
+/* Shared keyboard focus styles for the forest and interior pages. */
+:focus-visible {
+  outline: 3px solid #ffe99e;
+  outline-offset: 4px;
 }
 
-@media (max-width: 480px) {
-  .header h1 {
-    font-size: 1.6rem;
-    letter-spacing: 1px;
-  }
-  
-  .contact {
-    gap: 8px;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  z-index: 10;
+  top: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 6px;
+  background: #19241d;
+  color: #ffe5ab;
+  transform: translateY(calc(-100% - 16px));
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-buttons a,
+  .contact-item,
+  .project-card,
+  .project-card .repo-link {
+    transition: none;
   }
 
-  .contact-item {
-    font-size: 11px;
-    padding: 5px 10px;
+  .project-card:hover,
+  .project-card:focus-within {
+    transform: none;
   }
-  
-  .section h2 {
-    font-size: 1.4rem;
-  }
-  
-  .item1, .item2 {
-    font-size: 13px;
-  }   
 }

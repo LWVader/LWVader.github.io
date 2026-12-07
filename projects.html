@@ -1,41 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="./css/style.css" />
-    <link rel="stylesheet" href="./css/button.css">
-    <link rel="stylesheet" href="./css/index.css">
-    <title>Projects</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projects | Loren Weirich</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/button.css" />
+  <link rel="stylesheet" href="css/index.css" />
 </head>
 <body>
-    <main class="container">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="container">
+    <header>
+      <div class="header2">
+        <div class="title-badge"><h1>Projects</h1></div>
+      </div>
+      <nav class="header-buttons" aria-label="Main navigation">
+        <a class="Fbutton" href="index.html">Home</a>
+        <a class="Ibutton" href="aboutme.html">About Me</a>
+        <a class="Pbutton" href="projects.html" aria-current="page">Projects</a>
+        <a class="Rbutton" href="resume.html">Résumé</a>
+      </nav>
+    </header>
 
-     <section class="header2">
-         <div class="title-badge">
-         <h1>Projects</h1>
-         </div>
-     </section>
-            
-     <section class="section"> 
-         <div class="header-buttons">
-          
-            <nav>
-                <a href="resume.html" class="Rbutton">Resume</a>
-            </nav>
-            <nav>
-                <a href="index.html" class="Fbutton">FrontPage</a>
-            </nav>
-         </div>
-     </section>
-   
-            
-    <button id="load-projects-btn" class="Pbutton">Load GitHub Projects</button>
-    
-    <div id="projects-container"></div>
-       </section>
+    <main id="main" class="projects-container" tabindex="-1">
+      <article class="project-card">
+        <h2>Pixel Shroom Studio</h2>
+        <p class="repo-desc">
+          Live e-commerce and creative studio platform with a filterable portfolio, Stripe Checkout,
+          verified payment webhooks, Cloudflare D1, and private Supabase asset delivery.
+        </p>
+        <div class="project-links">
+          <a class="repo-link" href="https://www.pixelshroomstudio.com/">Visit Pixel Shroom Studio</a>
+          <a class="repo-link" href="https://github.com/LWVader/Pixel-Shroom-Studio">Pixel Shroom Studio on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <h2>Bottt-Party</h2>
+        <p class="repo-desc">
+          Browser-based multiplayer word puzzle with live scores, automatic rounds, and responsive
+          controls. Built with Node.js, Express, Socket.io, and SQLite.
+        </p>
+        <div class="project-links">
+          <a class="repo-link" href="https://github.com/LWVader/Bottt-Party">Bottt-Party on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <h2>Tide &amp; Haven</h2>
+        <p class="repo-desc">
+          Responsive vacation-rental booking interface built with semantic HTML, Flexbox, and CSS Grid.
+          Includes keyboard navigation, skip links, and reusable CSS design tokens.
+        </p>
+        <div class="project-links">
+          <a class="repo-link" href="https://github.com/LWVader/Hotel-Site">Tide &amp; Haven on GitHub</a>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <h2>Fun Page</h2>
+        <div class="project-links">
+          <a class="repo-link" href="https://github.com/LWVader/Fun-Page">Fun Page on GitHub</a>
+        </div>
+      </article>
     </main>
-
-    <script src="./projects.js"></script>
+  </div>
 </body>
 </html>
